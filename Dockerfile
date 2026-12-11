@@ -20,7 +20,7 @@ COPY --from=build /app /app
 USER nonroot:nonroot
 ENTRYPOINT ["/app"]
 
-FROM alpine:3.24 AS runtime-alpine
+FROM alpine:3.25 AS runtime-alpine
 RUN apk add --no-cache ca-certificates
 COPY --from=build /app /app
 ENTRYPOINT ["/app"]
